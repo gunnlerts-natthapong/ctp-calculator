@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Child-Pugh Score Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="main-wrapper">
+        <div class="glass-container form-section">
+            <header>
+                <h1>Child-Pugh Score Calculator</h1>
+            </header>
+
+            <form id="calculator-form" novalidate>
+                <div id="form-error-banner" class="form-error-banner" hidden>
+                    &#3585;&#3619;&#3640;&#3603;&#3634;&#3605;&#3619;&#3623;&#3592;&#3626;&#3629;&#3610;&#3586;&#3657;&#3629;&#3617;&#3641;&#3621;&#3585;&#3656;&#3629;&#3609;&#3588;&#3635;&#3609;&#3623;&#3603;
+                </div>
+
+                <div class="input-group">
+                    <label for="bilirubin">Total Bilirubin (mg/dL)</label>
+                    <div class="input-row">
+                        <div class="input-wrapper">
+                            <input type="number" id="bilirubin" step="any" min="0" max="80" placeholder="e.g. 1.5" required>
+                        </div>
+                        <div class="param-score" id="score-bilirubin">-</div>
+                    </div>
+                    <div class="field-error" id="error-bilirubin"></div>
+                </div>
+
+                <div class="input-group">
+                    <label for="albumin">Albumin (g/dL)</label>
+                    <div class="input-row">
+                        <div class="input-wrapper">
+                            <input type="number" id="albumin" step="any" min="0" max="6" placeholder="e.g. 3.2" required>
+                        </div>
+                        <div class="param-score" id="score-albumin">-</div>
+                    </div>
+                    <div class="field-error" id="error-albumin"></div>
+                </div>
+
+                <div class="input-group">
+                    <label for="inr">INR</label>
+                    <div class="input-row">
+                        <div class="input-wrapper">
+                            <input type="number" id="inr" step="any" min="0" max="10" placeholder="e.g. 1.2" required>
+                        </div>
+                        <div class="param-score" id="score-inr">-</div>
+                    </div>
+                    <div class="field-error" id="error-inr"></div>
+                </div>
+
+                <div class="input-group">
+                    <label for="ascites">Ascites</label>
+                    <div class="input-row">
+                        <div class="input-wrapper">
+                            <select id="ascites" required>
+                                <option value="" disabled selected>Select...</option>
+                                <option value="1">Absent</option>
+                                <option value="2">Slight to Moderate</option>
+                                <option value="3">Tense / Refractory</option>
+                            </select>
+                        </div>
+                        <div class="param-score" id="score-ascites">-</div>
+                    </div>
+                    <div class="field-error" id="error-ascites"></div>
+                </div>
+
+                <div class="input-group">
+                    <label for="encephalopathy">Hepatic Encephalopathy</label>
+                    <div class="input-row">
+                        <div class="input-wrapper">
+                            <select id="encephalopathy" required>
+                                <option value="" disabled selected>Select...</option>
+                                <option value="1">None</option>
+                                <option value="2">Grade I-II</option>
+                                <option value="3">Grade III-IV</option>
+                            </select>
+                        </div>
+                        <div class="param-score" id="score-encephalopathy">-</div>
+                    </div>
+                    <div class="field-error" id="error-encephalopathy"></div>
+                </div>
+
+                <div class="actions">
+                    <button type="button" id="calculate-btn" class="primary-btn">Calculate</button>
+                    <button type="button" id="reset-btn" class="secondary-btn">Reset</button>
+                </div>
+            </form>
+        </div>
+
+        <div id="result-container" class="glass-container result-section result-container is-hidden" aria-hidden="true">
+            <div class="score-display">
+                <span class="score-label">Total Score</span>
+                <div id="total-score" class="score-value">-</div>
+                <div id="score-breakdown" class="score-breakdown">-</div>
+            </div>
+            <div class="class-display">
+                <span class="class-label">Child-Pugh Class</span>
+                <div id="child-pugh-class" class="class-value">-</div>
+            </div>
+            <div class="survival-stats">
+                <div class="survival-item">
+                    <span>1 Year Survival:</span>
+                    <strong id="survival-1yr">-</strong>
+                </div>
+                <div class="survival-item">
+                    <span>2 Year Survival:</span>
+                    <strong id="survival-2yr">-</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
