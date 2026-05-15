@@ -17,83 +17,93 @@
             </header>
 
             <form id="calculator-form" novalidate>
-                <div id="form-error-banner" class="form-error-banner" hidden>
+                <div id="form-error-banner" class="form-error-banner" role="alert" hidden>
                     &#3585;&#3619;&#3640;&#3603;&#3634;&#3605;&#3619;&#3623;&#3592;&#3626;&#3629;&#3610;&#3586;&#3657;&#3629;&#3617;&#3641;&#3621;&#3585;&#3656;&#3629;&#3609;&#3588;&#3635;&#3609;&#3623;&#3603;
                 </div>
 
                 <div class="input-group">
                     <label for="bilirubin">Total Bilirubin (mg/dL)</label>
                     <div class="input-row">
-                        <div class="input-wrapper">
-                            <input type="number" id="bilirubin" step="any" min="0" max="80" placeholder="e.g. 1.5" required>
+                        <div class="input-wrapper input-wrapper-full">
+                            <select id="bilirubin" class="criteria-select" aria-describedby="error-bilirubin" required>
+                                <option value="" disabled selected>Select...</option>
+                                <option value="1">&lt; 2 mg/dL              1 point</option>
+                                <option value="2">2-3 mg/dL               2 point</option>
+                                <option value="3">&gt; 3 mg/dL              3 point</option>
+                            </select>
                         </div>
-                        <div class="param-score" id="score-bilirubin">-</div>
                     </div>
-                    <div class="field-error" id="error-bilirubin"></div>
+                    <div class="field-error" id="error-bilirubin" aria-live="polite"></div>
                 </div>
 
                 <div class="input-group">
                     <label for="albumin">Albumin (g/dL)</label>
                     <div class="input-row">
-                        <div class="input-wrapper">
-                            <input type="number" id="albumin" step="any" min="0" max="6" placeholder="e.g. 3.2" required>
+                        <div class="input-wrapper input-wrapper-full">
+                            <select id="albumin" class="criteria-select" aria-describedby="error-albumin" required>
+                                <option value="" disabled selected>Select...</option>
+                                <option value="1">&gt; 3.5 g/dL            1 point</option>
+                                <option value="2">2.8-3.5 g/dL           2 point</option>
+                                <option value="3">&lt; 2.8 g/dL            3 point</option>
+                            </select>
                         </div>
-                        <div class="param-score" id="score-albumin">-</div>
                     </div>
-                    <div class="field-error" id="error-albumin"></div>
+                    <div class="field-error" id="error-albumin" aria-live="polite"></div>
                 </div>
 
                 <div class="input-group">
                     <label for="inr">INR</label>
                     <div class="input-row">
-                        <div class="input-wrapper">
-                            <input type="number" id="inr" step="any" min="0" max="10" placeholder="e.g. 1.2" required>
+                        <div class="input-wrapper input-wrapper-full">
+                            <select id="inr" class="criteria-select" aria-describedby="error-inr" required>
+                                <option value="" disabled selected>Select...</option>
+                                <option value="1">&lt; 1.7                  1 point</option>
+                                <option value="2">1.7-2.3                 2 point</option>
+                                <option value="3">&gt; 2.3                  3 point</option>
+                            </select>
                         </div>
-                        <div class="param-score" id="score-inr">-</div>
                     </div>
-                    <div class="field-error" id="error-inr"></div>
+                    <div class="field-error" id="error-inr" aria-live="polite"></div>
                 </div>
 
                 <div class="input-group">
                     <label for="ascites">Ascites</label>
                     <div class="input-row">
-                        <div class="input-wrapper">
-                            <select id="ascites" required>
+                        <div class="input-wrapper input-wrapper-full">
+                            <select id="ascites" class="criteria-select" aria-describedby="error-ascites" required>
                                 <option value="" disabled selected>Select...</option>
-                                <option value="1">Absent</option>
-                                <option value="2">Slight to Moderate</option>
-                                <option value="3">Tense / Refractory</option>
+                                <option value="1">Absent                 1 point</option>
+                                <option value="2">Mild                   2 point</option>
+                                <option value="3">Moderate/Severe        3 point</option>
                             </select>
                         </div>
-                        <div class="param-score" id="score-ascites">-</div>
                     </div>
-                    <div class="field-error" id="error-ascites"></div>
+                    <div class="field-error" id="error-ascites" aria-live="polite"></div>
                 </div>
 
                 <div class="input-group">
                     <label for="encephalopathy">Hepatic Encephalopathy</label>
                     <div class="input-row">
-                        <div class="input-wrapper">
-                            <select id="encephalopathy" required>
+                        <div class="input-wrapper input-wrapper-full">
+                            <select id="encephalopathy" class="criteria-select" aria-describedby="error-encephalopathy" required>
                                 <option value="" disabled selected>Select...</option>
-                                <option value="1">None</option>
-                                <option value="2">Grade I-II</option>
-                                <option value="3">Grade III-IV</option>
+                                <option value="1">None                   1 point</option>
+                                <option value="2">Grade I-II             2 point</option>
+                                <option value="3">Grade III-IV           3 point</option>
                             </select>
                         </div>
-                        <div class="param-score" id="score-encephalopathy">-</div>
                     </div>
-                    <div class="field-error" id="error-encephalopathy"></div>
+                    <div class="field-error" id="error-encephalopathy" aria-live="polite"></div>
                 </div>
 
                 <div class="actions">
-                    <button type="button" id="calculate-btn" class="primary-btn">Calculate</button>
+                    <button type="submit" id="calculate-btn" class="primary-btn">Calculate</button>
                     <button type="button" id="reset-btn" class="secondary-btn">Reset</button>
                 </div>
             </form>
         </div>
 
-        <div id="result-container" class="glass-container result-section result-container is-hidden" aria-hidden="true">
+        <div id="result-container" class="glass-container result-section result-container is-hidden" aria-hidden="true" aria-live="polite">
             <div class="score-display">
                 <span class="score-label">Total Score</span>
                 <div id="total-score" class="score-value">-</div>

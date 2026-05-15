@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const calculateBtn = document.getElementById('calculate-btn');
+    const calculatorForm = document.getElementById('calculator-form');
     const resetBtn = document.getElementById('reset-btn');
     const resultContainer = document.getElementById('result-container');
     const totalScoreElement = document.getElementById('total-score');
@@ -17,14 +17,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const fieldIds = ['bilirubin', 'albumin', 'inr', 'ascites', 'encephalopathy'];
 
-    const parameterScoreElements = {
-        bilirubin: document.getElementById('score-bilirubin'),
-        albumin: document.getElementById('score-albumin'),
-        inr: document.getElementById('score-inr'),
-        ascites: document.getElementById('score-ascites'),
-        encephalopathy: document.getElementById('score-encephalopathy')
-    };
-
     const fieldElements = {
         bilirubin: bilirubinInput,
         albumin: albuminInput,
@@ -34,15 +26,30 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const messages = {
-        requiredPrefix: '\u0e01\u0e23\u0e38\u0e13\u0e32\u0e01\u0e23\u0e2d\u0e01\u0e04\u0e48\u0e32 ',
-        rangeSeparator: ' \u0e15\u0e49\u0e2d\u0e07\u0e2d\u0e22\u0e39\u0e48\u0e23\u0e30\u0e2b\u0e27\u0e48\u0e32\u0e07 ',
+        selectBilirubin: '\u0e01\u0e23\u0e38\u0e13\u0e32\u0e40\u0e25\u0e37\u0e2d\u0e01 Total Bilirubin',
+        selectAlbumin: '\u0e01\u0e23\u0e38\u0e13\u0e32\u0e40\u0e25\u0e37\u0e2d\u0e01 Albumin',
+        selectInr: '\u0e01\u0e23\u0e38\u0e13\u0e32\u0e40\u0e25\u0e37\u0e2d\u0e01 INR',
         selectAscites: '\u0e01\u0e23\u0e38\u0e13\u0e32\u0e40\u0e25\u0e37\u0e2d\u0e01 Ascites',
         selectEncephalopathy: '\u0e01\u0e23\u0e38\u0e13\u0e32\u0e40\u0e25\u0e37\u0e2d\u0e01 Hepatic Encephalopathy'
     };
 
+    const toneClasses = ['score-tone-1', 'score-tone-2', 'score-tone-3'];
+
     function clearFieldError(fieldId) {
         fieldElements[fieldId].classList.remove('input-error');
+        fieldElements[fieldId].removeAttribute('aria-invalid');
         document.getElementById(`error-${fieldId}`).textContent = '';
+    }
+
+    function updateFieldTone(fieldId) {
+        const field = fieldElements[fieldId];
+        const score = getParameterScore(fieldId);
+
+        field.classList.remove(...toneClasses);
+
+        if (score !== null) {
+            field.classList.add(`score-tone-${score}`);
+        }
     }
 
     function clearErrors() {
@@ -52,6 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function setFieldError(fieldId, message) {
         fieldElements[fieldId].classList.add('input-error');
+        fieldElements[fieldId].setAttribute('aria-invalid', 'true');
         document.getElementById(`error-${fieldId}`).textContent = message;
     }
 
@@ -77,37 +85,8 @@ document.addEventListener('DOMContentLoaded', () => {
         resultContainer.setAttribute('aria-hidden', 'false');
     }
 
-    function getNumericValue(input) {
-        return parseFloat(input.value);
-    }
-
     function getSelectValue(select) {
         return parseInt(select.value, 10);
-    }
-
-    function isOutOfRange(value, min, max) {
-        return !Number.isFinite(value) || value < min || value > max;
-    }
-
-    function getBilirubinScore(value) {
-        if (isOutOfRange(value, 0, 80)) return null;
-        if (value < 2) return 1;
-        if (value <= 3) return 2;
-        return 3;
-    }
-
-    function getAlbuminScore(value) {
-        if (isOutOfRange(value, 0, 6)) return null;
-        if (value > 3.5) return 1;
-        if (value >= 2.8) return 2;
-        return 3;
-    }
-
-    function getInrScore(value) {
-        if (isOutOfRange(value, 0, 10)) return null;
-        if (value < 1.7) return 1;
-        if (value <= 2.2) return 2;
-        return 3;
     }
 
     function getSelectScore(value) {
@@ -116,15 +95,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function getParameterScore(fieldId) {
         if (fieldId === 'bilirubin') {
-            return getBilirubinScore(getNumericValue(bilirubinInput));
+            return getSelectScore(getSelectValue(bilirubinInput));
         }
 
         if (fieldId === 'albumin') {
-            return getAlbuminScore(getNumericValue(albuminInput));
+            return getSelectScore(getSelectValue(albuminInput));
         }
 
         if (fieldId === 'inr') {
-            return getInrScore(getNumericValue(inrInput));
+            return getSelectScore(getSelectValue(inrInput));
         }
 
         if (fieldId === 'ascites') {
@@ -139,24 +118,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function getFieldErrorMessage(fieldId) {
-        const numericRanges = {
-            bilirubin: { value: getNumericValue(bilirubinInput), min: 0, max: 80, label: 'Bilirubin' },
-            albumin: { value: getNumericValue(albuminInput), min: 0, max: 6, label: 'Albumin' },
-            inr: { value: getNumericValue(inrInput), min: 0, max: 10, label: 'INR' }
-        };
+        if (fieldId === 'bilirubin' && getParameterScore(fieldId) === null) {
+            return messages.selectBilirubin;
+        }
 
-        if (fieldId in numericRanges) {
-            const { value, min, max, label } = numericRanges[fieldId];
+        if (fieldId === 'albumin' && getParameterScore(fieldId) === null) {
+            return messages.selectAlbumin;
+        }
 
-            if (Number.isNaN(value)) {
-                return `${messages.requiredPrefix}${label}`;
-            }
-
-            if (value < min || value > max) {
-                return `${label}${messages.rangeSeparator}${min}-${max}${label === 'INR' ? '' : fieldId === 'bilirubin' ? ' mg/dL' : ' g/dL'}`;
-            }
-
-            return '';
+        if (fieldId === 'inr' && getParameterScore(fieldId) === null) {
+            return messages.selectInr;
         }
 
         if (fieldId === 'ascites' && getParameterScore(fieldId) === null) {
@@ -208,15 +179,6 @@ document.addEventListener('DOMContentLoaded', () => {
         return isValid;
     }
 
-    function updateParameterScore(fieldId) {
-        const score = getParameterScore(fieldId);
-        parameterScoreElements[fieldId].textContent = score ?? '-';
-    }
-
-    function updateAllParameterScores() {
-        fieldIds.forEach(updateParameterScore);
-    }
-
     function getTotalScore() {
         const scores = fieldIds.map(getParameterScore);
 
@@ -234,7 +196,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const pAsc = getParameterScore('ascites');
         const pEnc = getParameterScore('encephalopathy');
 
-        return `Bili ${pBili} \u00b7 Alb ${pAlb} \u00b7 INR ${pInr} \u00b7 Asc ${pAsc} \u00b7 HE ${pEnc}`;
+        return `Bili ${pBili} | Alb ${pAlb} | INR ${pInr} | Asc ${pAsc} | HE ${pEnc}`;
     }
 
     function calculateScore() {
@@ -252,7 +214,6 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        updateAllParameterScores();
         displayResult(totalScore);
     }
 
@@ -304,11 +265,9 @@ document.addEventListener('DOMContentLoaded', () => {
         ascitesSelect.value = '';
         encephalopathySelect.value = '';
 
-        fieldIds.forEach((fieldId) => {
-            parameterScoreElements[fieldId].textContent = '-';
-        });
-
         hideResult();
+
+        fieldIds.forEach(updateFieldTone);
 
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -316,14 +275,14 @@ document.addEventListener('DOMContentLoaded', () => {
     function initializeUi() {
         hideResult();
         fieldIds.forEach((fieldId) => {
-            updateParameterScore(fieldId);
             clearFieldError(fieldId);
+            updateFieldTone(fieldId);
         });
         formErrorBanner.hidden = true;
     }
 
     function handleFieldInput(fieldId) {
-        updateParameterScore(fieldId);
+        updateFieldTone(fieldId);
         validateField(fieldId);
         hideResult();
     }
@@ -338,28 +297,27 @@ document.addEventListener('DOMContentLoaded', () => {
         hideResult();
     });
 
-    calculateBtn.addEventListener('click', calculateScore);
+    calculatorForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        calculateScore();
+    });
+
     resetBtn.addEventListener('click', resetForm);
 
+    bilirubinInput.addEventListener('change', () => handleFieldInput('bilirubin'));
     bilirubinInput.addEventListener('input', () => handleFieldInput('bilirubin'));
+    albuminInput.addEventListener('change', () => handleFieldInput('albumin'));
     albuminInput.addEventListener('input', () => handleFieldInput('albumin'));
+    inrInput.addEventListener('change', () => handleFieldInput('inr'));
     inrInput.addEventListener('input', () => handleFieldInput('inr'));
     ascitesSelect.addEventListener('change', () => handleFieldInput('ascites'));
+    ascitesSelect.addEventListener('input', () => handleFieldInput('ascites'));
     encephalopathySelect.addEventListener('change', () => handleFieldInput('encephalopathy'));
+    encephalopathySelect.addEventListener('input', () => handleFieldInput('encephalopathy'));
 
     bilirubinInput.addEventListener('blur', () => handleFieldBlur('bilirubin'));
     albuminInput.addEventListener('blur', () => handleFieldBlur('albumin'));
     inrInput.addEventListener('blur', () => handleFieldBlur('inr'));
     ascitesSelect.addEventListener('blur', () => handleFieldBlur('ascites'));
     encephalopathySelect.addEventListener('blur', () => handleFieldBlur('encephalopathy'));
-
-    const inputs = [bilirubinInput, albuminInput, inrInput];
-    inputs.forEach((input) => {
-        input.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') {
-                e.preventDefault();
-                calculateScore();
-            }
-        });
-    });
 });
