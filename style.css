@@ -412,6 +412,9 @@ button {
 .score-display,
 .class-display {
     flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     text-align: center;
     margin-bottom: 10px;
 }
@@ -501,6 +504,13 @@ button {
         padding: 24px;
     }
 
+    .result-section {
+        margin-top: 0;
+        padding-top: 24px;
+        border-top-left-radius: 20px;
+        border-top-right-radius: 20px;
+    }
+
     .input-row {
         gap: 10px;
     }
@@ -511,6 +521,12 @@ button {
 
     .result-summary {
         flex-direction: column;
+        align-items: center;
         gap: 12px;
+    }
+
+    .score-display,
+    .class-display {
+        width: 100%;
     }
 }
