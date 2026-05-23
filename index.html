@@ -10,10 +10,22 @@
 </head>
 
 <body>
+    <div id="disclaimer-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="disclaimer-title" aria-describedby="disclaimer-message">
+        <div class="modal-card">
+            <h2 id="disclaimer-title">Natthapong says ..</h2>
+            <p id="disclaimer-message" class="modal-message">
+                Disclaimer: the developer of this app is not responsible for any medical errors made based on the information provided in this app. The information contained within this app is not based on standard meedical references.
+            </p>
+            <p class="modal-signoff">Natthapong, MD</p>
+            <button type="button" id="disclaimer-close-btn" class="primary-btn modal-btn">OK</button>
+        </div>
+    </div>
+
     <div class="main-wrapper">
         <div class="glass-container form-section">
             <header>
                 <h1>Child-Pugh Score Calculator</h1>
+                <p>version 1.0</p>
             </header>
 
             <form id="calculator-form" novalidate>
@@ -104,14 +116,16 @@
         </div>
 
         <div id="result-container" class="glass-container result-section result-container is-hidden" aria-hidden="true" aria-live="polite">
-            <div class="score-display">
-                <span class="score-label">Total Score</span>
-                <div id="total-score" class="score-value">-</div>
-                <div id="score-breakdown" class="score-breakdown">-</div>
-            </div>
-            <div class="class-display">
-                <span class="class-label">Child-Pugh Class</span>
-                <div id="child-pugh-class" class="class-value">-</div>
+            <div class="result-summary">
+                <div class="score-display">
+                    <span class="score-label">Total Score</span>
+                    <div id="total-score" class="score-value">-</div>
+                    <div id="score-breakdown" class="score-breakdown">-</div>
+                </div>
+                <div class="class-display">
+                    <span class="class-label">Child-Pugh Class</span>
+                    <div id="child-pugh-class" class="class-value">-</div>
+                </div>
             </div>
             <div class="survival-stats">
                 <div class="survival-item">

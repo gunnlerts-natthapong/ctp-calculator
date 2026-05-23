@@ -1,6 +1,8 @@
 document.addEventListener('DOMContentLoaded', () => {
     const calculatorForm = document.getElementById('calculator-form');
     const resetBtn = document.getElementById('reset-btn');
+    const disclaimerModal = document.getElementById('disclaimer-modal');
+    const disclaimerCloseBtn = document.getElementById('disclaimer-close-btn');
     const resultContainer = document.getElementById('result-container');
     const totalScoreElement = document.getElementById('total-score');
     const scoreBreakdownElement = document.getElementById('score-breakdown');
@@ -291,6 +293,10 @@ document.addEventListener('DOMContentLoaded', () => {
         validateField(fieldId, { showError: true });
     }
 
+    function closeDisclaimer() {
+        disclaimerModal.classList.add('is-hidden');
+    }
+
     initializeUi();
 
     window.addEventListener('pageshow', () => {
@@ -320,4 +326,6 @@ document.addEventListener('DOMContentLoaded', () => {
     inrInput.addEventListener('blur', () => handleFieldBlur('inr'));
     ascitesSelect.addEventListener('blur', () => handleFieldBlur('ascites'));
     encephalopathySelect.addEventListener('blur', () => handleFieldBlur('encephalopathy'));
+
+    disclaimerCloseBtn.addEventListener('click', closeDisclaimer);
 });
